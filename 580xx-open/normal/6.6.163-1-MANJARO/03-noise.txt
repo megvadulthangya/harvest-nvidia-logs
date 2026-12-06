@@ -1,0 +1,30 @@
+    9603  warning: objtool: <func>+0xADDR: 'naked' return found in RETHUNK build
+     172  warning: objtool: <func>+0xADDR: data relocation to !ENDBR: <func>+0xADDR
+       3  warning:uild
+       3  warning:HUNK build
+       3  warning:d
+       2  warning: RETHUNK build
+       2  warning:
+       2  warning:ound in RETHUNK build
+       2  warning:' return found in RETHUNK build
+       2  warning:THUNK build
+       2  warning:n found in RETHUNK build
+       2  warning:found in RETHUNK build
+       2  warning:ked' return found in RETHUNK build
+       2  warning:naked' return found in RETHUNK build
+       2  warning:<func>+0xADDR
+       1  warning:ETHUNK build
+       1  warning:NK build
+       1  warning:ild
+       1  warning:RETHUNK build
+       1  warning:in RETHUNK build
+       1  warning:ld
+       1  warning: in RETHUNK build
+       1  warning:0xADDR: 'naked' return found in RETHUNK build
+       1  warning:build
+       1  warning:d' return found in RETHUNK build
+       1  warning:n RETHUNK build
+       1  warning:x80: 'naked' return found in RETHUNK build
+       1  warning:aked' return found in RETHUNK build
+       1  warning:und in RETHUNK build
+       1  warning:+0xADDR

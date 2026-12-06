@@ -1,0 +1,3 @@
+   19170  warning: objtool: <func>+0xADDR: missing int3 after ret
+   19169  warning: objtool: <func>+0xADDR: 'naked' return found in RETHUNK build
+       1  warning: objtoo  LD [M]  /build/sources/PKGBUILDs/extra/linux61-extramodules/nvidia-open/src/nvidia/620.85.02/build/kernel-open/nvidia-peermem.o
