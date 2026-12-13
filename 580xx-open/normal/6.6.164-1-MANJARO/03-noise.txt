@@ -1,0 +1,3 @@
+   13242  warning: objtool: <func>+0xADDR: 'naked' return found in RETHUNK build
+      79  warning: objtool: <func>+0xADDR: data relocation to !ENDBR: <func>+0xADDR
+       4  warning:<func>+0xADDR
