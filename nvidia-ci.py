@@ -159,7 +159,8 @@ LEGACY_KERNEL_DIR_PATTERN = re.compile(
     r"^(linux(?:[0-9]+|-[a-zA-Z][a-zA-Z0-9]*))(-rt)?-nvidia-(.+)$"
 )
 
-NVIDIA_UTILS_NAME_PATTERN = re.compile(r"^nvidia(-\d+xx)?-utils$")
+DEBIAN_BASED_SUFFIX = "-debian-based"
+NVIDIA_UTILS_NAME_PATTERN = re.compile(r"^nvidia(-\d+xx)?-utils(?:-debian-based)?$")
 NVIDIA_KERNEL_TOP_NAME_PATTERN = re.compile(r"^nvidia(-\d+xx)?(-open)?$")
 
 _UNEXPANDABLE_CHARS = ("$", "{", "}", "(", ")")
@@ -210,6 +211,16 @@ def _valid_pkgname(name: str) -> bool:
         if ch in name:
             return False
     return True
+
+def _strip_debian_based_suffix(name: str) -> str:
+    """Return the base package name for legacy and Debian-based variants."""
+    if name.endswith(DEBIAN_BASED_SUFFIX):
+        return name[:-len(DEBIAN_BASED_SUFFIX)]
+    return name
+
+def _is_dkms_package(name: str) -> bool:
+    """Recognize DKMS names with or without the Debian-based suffix."""
+    return _strip_debian_based_suffix(name).endswith("-dkms")
 
 
 # ---------------------------------------------------------------------------
@@ -773,6 +784,7 @@ def parse_pkgbuild(path: Path) -> dict:
 # ---------------------------------------------------------------------------
 
 def _branch_label_from_utils_name(name: str) -> str:
+    name = _strip_debian_based_suffix(name)
     if name == "nvidia-utils":
         return "current"
     m = re.match(r"^nvidia-(\d+xx)-utils$", name)
@@ -833,7 +845,7 @@ def _parse_all_pkgbuilds(cfg: Config) -> list[PackageInfo]:
         if not _is_nvidia_related(parent, top_name):
             continue
 
-        dkms_names = [n for n in pkgname_list if n.endswith("-dkms")]
+        dkms_names = [n for n in pkgname_list if _is_dkms_package(n)]
 
         kind = "unknown"
         branch_label = ""
@@ -873,7 +885,7 @@ def _parse_all_pkgbuilds(cfg: Config) -> list[PackageInfo]:
         required_dkms = ""
         for dep in meta.get("makedepends", []) + meta.get("depends", []):
             base = dep.split("=", 1)[0].split(">", 1)[0].split("<", 1)[0].strip()
-            if base.endswith("-dkms"):
+            if _is_dkms_package(base):
                 required_dkms = base
                 break
 
@@ -933,9 +945,10 @@ def _build_plan(pkgs: list[PackageInfo]) -> BuildPlan:
         closed = None
         open_dkms = None
         for d in u.dkms_names:
-            if d.endswith("-open-dkms"):
+            normalized_dkms = _strip_debian_based_suffix(d)
+            if normalized_dkms.endswith("-open-dkms"):
                 open_dkms = d
-            elif d.endswith("-dkms"):
+            elif _is_dkms_package(d):
                 closed = d
 
         closed_modules: list[PackageInfo] = []
@@ -950,7 +963,10 @@ def _build_plan(pkgs: list[PackageInfo]) -> BuildPlan:
                     continue
 
             is_open = False
-            if open_dkms and k.required_dkms == open_dkms:
+            if open_dkms and (
+                _strip_debian_based_suffix(k.required_dkms)
+                == _strip_debian_based_suffix(open_dkms)
+            ):
                 is_open = True
             elif "-open" in k.branch_label:
                 is_open = True
@@ -1186,6 +1202,30 @@ def _glob_artifacts(dir_: Path, patterns: list[str]) -> list[Path]:
         out.extend(sorted(dir_.glob(pat)))
     return out
 
+def _utils_artifact_patterns(
+    utils_name: str, closed_dkms: str | None
+) -> list[str]:
+    """Return split-package artifact patterns for either naming scheme."""
+    flavor_suffix = ""
+    base_name = utils_name
+    if base_name.endswith(DEBIAN_BASED_SUFFIX):
+        base_name = base_name[:-len(DEBIAN_BASED_SUFFIX)]
+        flavor_suffix = DEBIAN_BASED_SUFFIX
+
+    if not base_name.endswith("-utils"):
+        raise ValueError(
+            f"Not a recognized NVIDIA utils package name: {utils_name!r}"
+        )
+
+    stem = base_name[:-len("-utils")]
+    patterns = [
+        f"{utils_name}-*.pkg.tar.zst",
+        f"opencl-{stem}{flavor_suffix}-*.pkg.tar.zst",
+        f"mhwd-{stem}{flavor_suffix}-*.pkg.tar.zst",
+    ]
+    if closed_dkms:
+        patterns.append(f"{closed_dkms}-*.pkg.tar.zst")
+    return patterns
 
 def phase_build(cfg: Config, plan: BuildPlan) -> None:
     if not plan.available_kernels and plan.kernels:
@@ -1237,13 +1277,10 @@ def phase_build(cfg: Config, plan: BuildPlan) -> None:
             _cleanup(cfg, up.clean_label)
             continue
 
-        base = up.utils.name[:-len("-utils")]
-        closed_files = _glob_artifacts(up.utils.source_dir, [
-            f"{base}-utils-*.pkg.tar.zst",
-            f"opencl-{base}-*.pkg.tar.zst",
-            f"{up.closed_dkms}-*.pkg.tar.zst",
-            f"mhwd-{base}-*.pkg.tar.zst",
-        ])
+        closed_files = _glob_artifacts(
+            up.utils.source_dir,
+            _utils_artifact_patterns(up.utils.name, up.closed_dkms),
+        )
         _pacman_install(closed_files)
 
         build_modules(up.closed_modules)
@@ -1251,7 +1288,7 @@ def phase_build(cfg: Config, plan: BuildPlan) -> None:
         _cleanup(cfg, up.clean_label)
 
         userspace_files = _glob_artifacts(up.utils.source_dir, [
-            f"{base}-utils-*.pkg.tar.zst",
+            f"{up.utils.name}-*.pkg.tar.zst",
         ])
         _pacman_install(userspace_files)
 
