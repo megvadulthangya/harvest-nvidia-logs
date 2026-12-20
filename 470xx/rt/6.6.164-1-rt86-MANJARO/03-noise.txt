@@ -1,0 +1,4 @@
+   32498  warning: objtool: <func>+0xADDR: 'naked' return found in RETHUNK build
+   31156  warning: objtool: <func>+0xADDR: data relocation to !ENDBR: <func>+0xADDR
+      41  warning: objtool: <func>+0xADDR: relocation to !ENDBR: <func>+0xADDR
+       1  warning: objtool: _  LD [M]  /build/sources/nvidia-470xx/rt-kernels/linux66-rt-nvidia-470xx/src/nvidia/470.256.02/build/nvidia-drm.o
