@@ -1,0 +1,43 @@
+   17440  warning: objtool: <func>+0xADDR: missing int3 after ret
+   16129  warning: objtool: <func>+0xADDR: 'naked' return found in RETHUNK build
+     127  warning: objtool: <func>+0xADDR: data relocation to !ENDBR: <func>+0xADDR
+       8  warning:
+       8  warning:d
+       7  warning:ound in RETHUNK build
+       7  warning:HUNK build
+       6  warning:build
+       6  warning:n RETHUNK build
+       5  warning:ild
+       5  warning:ld
+       5  warning:found in RETHUNK build
+       4  warning:uild
+       4  warning: RETHUNK build
+       4  warning:THUNK build
+       4  warning:ed' return found in RETHUNK build
+       3  warning:NK build
+       3  warning: found in RETHUNK build
+       3  warning:<func>+0xADDR
+       2  warning:K build
+       2  warning:in RETHUNK build
+       2  warning:n found in RETHUNK build
+       2  warning: return found in RETHUNK build
+       2  warning:turn found in RETHUNK build
+       2  warning:' return found in RETHUNK build
+       2  warning:ked' return found in RETHUNK build
+       2  warning: 'naked' return found in RETHUNK build
+       2  warning:'naked' return found in RETHUNK build
+       1  warning:RETHUNK build
+       1  warning:UNK build
+       1  warning:e1: 'naked' return found in RETHUNK build
+       1  warning:eturn found in RETHUNK build
+       1  warning:urn found in RETHUNK build
+       1  warning:0xADDR: 'naked' return found in RETHUNK build
+       1  warning:d' return found in RETHUNK build
+       1  warning:nd in RETHUNK build
+       1  warning:7: 'naked' return found in RETHUNK build
+       1  warning: build
+       1  warning:+0xADDR: 'naked' return found in RETHUNK build
+       1  warning:aked' return found in RETHUNK build
+       1  warning:xa6: 'naked' return found in RETHUNK build
+       1  warning:naked' return found in RETHUNK build
+       1  warning:rn found in RETHUNK build

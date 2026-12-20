@@ -1,0 +1,6 @@
+   11473  warning: objtool: <func>+0xADDR: 'naked' return found in MITIGATION_RETHUNK build
+     286  warning: objtool: <func>+0xADDR: data relocation to !ENDBR: <func>+0xADDR
+       1  warning: objtool: <func>+0xADDR: 'naked' return found in MITIGATION_RETHUN/build/sources/PKGBUILDs/extra/linux612-extramodules/nvidia-580xx-open/src/nvidia/580.196.11/build/kernel-open/nvidia.o: warningK build
+       1  warning: objtool: <func>+0xADDR: 'naked' return found in MITIGATION_RET/build/sources/PKGBUILDs/extra/linux612-extramodules/nvidia-580xx-open/src/nvidia/580.196.11/build/kernel-open/nvidia.o: warningHUNK build
+       1  warning: objtool: <func>+0xADDR: 'naked' return found in MITIGATION_RETHUNK /build/sources/PKGBUILDs/extra/linux612-extramodules/nvidia-580xx-open/src/nvidia/580.196.11/build/kernel-open/nvidia.o: warningbuild
+       1  warning: objtool: <func>+0xADDR: 'naked' return found in MITIGATION_RETHUNK b/build/sources/PKGBUILDs/extra/linux612-extramodules/nvidia-580xx-open/src/nvidia/580.196.11/build/kernel-open/nvidia.o: warninguild
