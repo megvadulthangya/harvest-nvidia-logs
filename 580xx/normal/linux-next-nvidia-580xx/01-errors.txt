@@ -1,0 +1,6 @@
+272: nvidia/nv.c:315:5: error: implicit declaration of function ‘rdmsr’; did you mean ‘rdmsrq’? [-Wimplicit-function-declaration]
+277: make[4]: *** [/usr/lib/modules/7.4.0-next-20261221-1-MANJARO/build/scripts/Makefile.build:303: nvidia/nv.o] Error 1
+279: make[3]: *** [/usr/lib/modules/7.4.0-next-20261221-1-MANJARO/build/Makefile:2256: .] Error 2
+280: make[2]: *** [/usr/lib/modules/7.4.0-next-20261221-1-MANJARO/build/Makefile:248: __sub-make] Error 2
+282: make[1]: *** [Makefile:248: __sub-make] Error 2
+284: make: *** [Makefile:115: modules] Error 2

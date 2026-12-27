@@ -1,0 +1,11 @@
+6392: nvidia/nv.c:324:5: error: implicit declaration of function ‘rdmsr’; did you mean ‘rdmsrq’? [-Wimplicit-function-declaration]
+6397: nvidia/nv-dmabuf.c:1848:15: error: implicit declaration of function ‘dma_buf_map_attachment’; did you mean ‘dma_buf_attach’? [-Wimplicit-function-declaration]
+6401: nvidia/nv-dmabuf.c:1848:13: error: assignment to ‘struct sg_table *’ from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+6404: make[5]: *** [/usr/lib/modules/7.4.0-next-20261221-1-MANJARO/build/scripts/Makefile.build:303: nvidia/nv.o] Error 1
+6407: nvidia/nv-dmabuf.c:1924:5: error: implicit declaration of function ‘dma_buf_unmap_attachment’ [-Wimplicit-function-declaration]
+6410: make[5]: *** [/usr/lib/modules/7.4.0-next-20261221-1-MANJARO/build/scripts/Makefile.build:303: nvidia/nv-dmabuf.o] Error 1
+6411: make[4]: *** [/usr/lib/modules/7.4.0-next-20261221-1-MANJARO/build/Makefile:2256: .] Error 2
+6412: make[3]: *** [/usr/lib/modules/7.4.0-next-20261221-1-MANJARO/build/Makefile:248: __sub-make] Error 2
+6414: make[2]: *** [Makefile:248: __sub-make] Error 2
+6416: make[1]: *** [Makefile:115: modules] Error 2
+6418: make: *** [Makefile:59: modules] Error 2
