@@ -913,11 +913,20 @@ def _parse_all_pkgbuilds(cfg: Config) -> list[PackageInfo]:
 def _apply_filters(pkgs: list[PackageInfo], cfg: Config) -> list[PackageInfo]:
     out = pkgs
     if cfg.drivers:
-        wanted = set(cfg.drivers)
-        out = [p for p in out if p.branch_label in wanted]
+        # Open and closed kernel packages belong to the same driver family.
+        # Normalize both the requested labels and package labels before
+        # filtering so a family selection retains its open kernel variants.
+        wanted = {_normalize_branch_label(label.strip()) for label in cfg.drivers}
+        out = [
+            p for p in out
+            if _normalize_branch_label(p.branch_label) in wanted
+        ]
     if cfg.exclude_drivers:
-        skip = set(cfg.exclude_drivers)
-        out = [p for p in out if p.branch_label not in skip]
+        skip = {_normalize_branch_label(label.strip()) for label in cfg.exclude_drivers}
+        out = [
+            p for p in out
+            if _normalize_branch_label(p.branch_label) not in skip
+        ]
     if cfg.kernels:
         wanted = set(cfg.kernels)
         out = [p for p in out
