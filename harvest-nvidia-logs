@@ -44,7 +44,7 @@ Changelog
 
 0.6.0
   - New `--raw-logs {none,non-clean,all}` (default: non-clean) and
-    `--raw-logs-format {auto,zstd,gzip,none}` (default: auto) options.
+    `--raw-logs-format {auto,zstd,gzip,none}` options.
     When enabled, a compressed copy of each make.log is written into
     the per-build directory alongside 00-header.txt (filename:
     make.log.zst / make.log.gz / make.log).
@@ -422,7 +422,16 @@ def _find_builds_legacy(diag_root: Path) -> list[tuple[str, str, str, Path]]:
                 continue
             for build_dir in sorted(var_root.iterdir()):
                 if build_dir.is_dir() and build_dir.name.startswith("linux"):
-                    results.append((branch, variant, build_dir.name, build_dir))
+                    build_branch = branch
+                    if build_dir.name.endswith("-open"):
+                        if build_branch == "open":
+                            build_branch = "nvidia-open"
+                        elif not build_branch.endswith("-open"):
+                            build_branch = f"{build_branch}-open"
+
+                    results.append((
+                        build_branch, variant, build_dir.name, build_dir
+                    ))
     return results
 
 
